@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Register → Generate</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        width: 420px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    }
+
+    h2 {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    input:disabled {
+        background: #f1f1f1;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .btn-blue {
+        background: #0000FF;
+        color: #fff;
+    }
+
+    .btn-gray {
+        background: #e0e0e0;
+    }
+
+    /* หน้าเริ่มต้น */
+    #generatePage {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+
+    <!-- REGISTER PAGE -->
+    <div id="registerPage">
+        <h2>KUYHEEDUM</h2>
+
+        <label>ชื่อ</label>
+        <input type="text" id="regName" placeholder="Enter name">
+
+        <button class="btn-gray" onclick="register()">สมัคร</button>
+    </div>
+
+    <!-- GENERATE PAGE -->
+    <div id="generatePage">
+        <h2>สุ่มผู้ใช้ & รหัสผ่าน</h2>
+
+        <label>Username</label>
+        <input type="text" id="username" disabled>
+
+        <label>Password</label>
+        <input type="text" id="password" disabled>
+
+        <button class="btn-blue" onclick="generate()">Generate</button>
+    </div>
+
+</div>
+
+<script>
+function register() {
+    const name = document.getElementById("regName").value.trim();
+
+    if (!name) {
+        alert("กรอกชื่อ");
+        return;
+    }
+
+    localStorage.setItem("regName", name);
+
+    // สลับหน้า
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("generatePage").style.display = "block";
+}
+
+function randomText(len) {
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let out = "";
+    for (let i = 0; i < len; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+}
+
+function randomNumber(len) {
+    let out = "";
+    for (let i = 0; i < len; i++) {
+        out += Math.floor(Math.random() * 10);
+    }
+    return out;
+}
+
+function generate() {
+    const name = localStorage.getItem("regName");
+
+    document.getElementById("username").value =
+        name + "-" + randomText(5);
+
+    document.getElementById("password").value =
+        randomNumber(7);
+}
+</script>
+
+</body>
+</html>
